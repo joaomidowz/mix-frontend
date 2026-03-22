@@ -1,5 +1,4 @@
 // src/app/lobby/[id]/page.tsx
-import { auth } from "@/auth/auth";
 import { db } from "@/lib/db";
 import { steamMatches, steamMatchPlayers, steamPlayer, steamMatchVeto } from "@/db/schema";
 import { eq, asc } from "drizzle-orm";
@@ -7,12 +6,13 @@ import { redirect } from "next/navigation";
 import { MatchInterface } from "@/components/match/match-interface";
 import Link from "next/link";
 import { MatchData, MatchPlayer, MatchVetoEntry } from "@/app/types";
+import { getFrontendSession } from "@/lib/frontend-session";
 
 export const dynamic = 'force-dynamic';
 
 export default async function MatchLobbyPage({ params }: { params: Promise<{ id: string }> }) {
-    const session = await auth();
-    if (!session?.user?.id) redirect("/");
+    const session = await getFrontendSession();
+    if (!session.authenticated || !session.user?.id) redirect("/");
 
     const { id: matchId } = await params; 
 

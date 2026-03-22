@@ -1,12 +1,23 @@
 {
-  "name": "vargas-mix",
+  "name": "mix-creator",
   "version": "0.1.0",
   "private": true,
+  "main": "electron/main.cjs",
+  "productName": "Mix Creator",
+  "description": "Frontend web e desktop do Mix Creator em Next.js",
+  "author": "Midowz",
   "scripts": {
     "dev": "next dev",
+    "dev:desktop": "concurrently -k \"next dev\" \"wait-on http://127.0.0.1:3000 && electron .\"",
     "build": "next build",
+    "build:web": "next build",
+    "build:desktop": "npm run build:web && electron-builder",
     "start": "next start",
-    "lint": "eslint"
+    "start:desktop": "electron .",
+    "lint": "eslint",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx seed.ts && tsx seed_steam.ts",
+    "db:setup": "npm run db:push && npm run db:seed"
   },
   "dependencies": {
     "@libsql/client": "^0.17.0",
@@ -23,13 +34,44 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/electron": "^1.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
     "dotenv": "^17.2.3",
+    "electron": "^36.1.0",
+    "electron-builder": "^26.0.12",
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.mixcreator.app",
+    "productName": "Mix Creator",
+    "asar": false,
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "electron/**/*",
+      ".next/standalone/**/*",
+      ".next/static/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    }
   }
 }

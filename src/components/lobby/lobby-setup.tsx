@@ -33,7 +33,7 @@ export function LobbySetup({
                     <span className="text-xl">🎲</span><span className="font-bold text-[10px] uppercase">Aleatório</span>
                 </button>
                 <button onClick={onSetVargasMode} className={`p-3 rounded-xl border flex flex-col items-center gap-1 transition-all ${mode === 'VS_VARGAS' ? 'bg-zinc-800 border-yellow-500 text-white shadow-lg' : 'bg-zinc-900/50 border-zinc-800 text-zinc-500'}`}>
-                    <span className="text-xl">👑</span><span className="font-bold text-[10px] uppercase">Vargão</span>
+                    <span className="text-xl">👑</span><span className="font-bold text-[10px] uppercase">Creator</span>
                 </button>
                 <button onClick={() => setMode('BRACKET')} className={`col-span-2 md:col-span-1 p-3 rounded-xl border flex flex-col items-center gap-1 transition-all ${mode === 'BRACKET' ? 'bg-zinc-800 border-blue-500 text-white shadow-lg' : 'bg-zinc-900/50 border-zinc-800 text-zinc-500'}`}>
                     <span className="text-xl">🏆</span><span className="font-bold text-[10px] uppercase">Torneio</span>

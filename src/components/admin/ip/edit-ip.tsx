@@ -1,8 +1,7 @@
 'use client'
 
 import { useState, useTransition } from "react";
-import { updateServerAction, deleteServerAction } from "@/app/actions/admin-actions";
-import { Trash2, Edit2, Check, X, Power } from "lucide-react";
+import { Trash2, Edit2, Check, X } from "lucide-react";
 import { IpServer } from "@/app/types";
 
 export function EditIp({ server }: { server: IpServer }) {
@@ -18,21 +17,38 @@ export function EditIp({ server }: { server: IpServer }) {
 
     const handleSave = () => {
         startTransition(async () => {
-            await updateServerAction(server.id, formData);
-            setIsEditing(false);
+            const response = await fetch(`/api/admin/servers/${server.id}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            });
+
+            if (response.ok) {
+                setIsEditing(false);
+            }
         });
     };
 
     const handleToggleActive = () => {
         startTransition(async () => {
-            await updateServerAction(server.id, { isActive: !server.isActive });
+            await fetch(`/api/admin/servers/${server.id}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ isActive: !server.isActive })
+            });
         });
     };
 
     const handleDelete = () => {
         if (confirm("Tem certeza que deseja apagar este servidor?")) {
             startTransition(async () => {
-                await deleteServerAction(server.id);
+                await fetch(`/api/admin/servers/${server.id}`, {
+                    method: "DELETE"
+                });
             });
         }
     };

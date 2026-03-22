@@ -38,8 +38,16 @@ export function UserMatchHistoryCard({ match, userId }: UserMatchHistoryCardProp
     const winner = match.winnerTeam;
     const playerStats = match.players.find(p => p.id === userId);
     const userResult = (playerStats?.team === winner) ? 'WIN' : 'LOSS';
-    const delta = playerStats?.mmrDelta || 0;
+    const hasDelta = playerStats?.mmrDelta !== null && playerStats?.mmrDelta !== undefined;
+    const delta = playerStats?.mmrDelta ?? 0;
     const metaLabel = formatMatchMeta(match);
+    const mmrRange =
+        playerStats?.mmrBefore !== null &&
+        playerStats?.mmrBefore !== undefined &&
+        playerStats?.mmrAfter !== null &&
+        playerStats?.mmrAfter !== undefined
+            ? `${playerStats.mmrBefore} -> ${playerStats.mmrAfter}`
+            : null;
 
     return (
         <div className={`relative overflow-hidden rounded-xl border p-4 transition-all bg-zinc-900/40 ${
@@ -66,12 +74,17 @@ export function UserMatchHistoryCard({ match, userId }: UserMatchHistoryCardProp
                 </div>
 
                 <div className="text-right">
-                    <div className={`text-lg font-black font-mono ${delta >= 0 ? 'text-emerald-500' : 'text-red-500'}`}>
-                        {delta >= 0 ? `+${delta}` : delta}
+                    <div className={`text-lg font-black font-mono ${hasDelta ? (delta >= 0 ? 'text-emerald-500' : 'text-red-500') : 'text-zinc-500'}`}>
+                        {hasDelta ? (delta >= 0 ? `+${delta}` : delta) : '--'}
                     </div>
                     <div className="text-[9px] text-zinc-600 uppercase font-bold tracking-tighter">
                         PONTOS MMR
                     </div>
+                    {mmrRange && (
+                        <div className="text-[9px] text-zinc-500 font-mono mt-1">
+                            {mmrRange}
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

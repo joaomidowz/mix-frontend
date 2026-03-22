@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useTransition } from "react";
-import { createServerAction } from "@/app/actions/admin-actions";
 import { Plus } from "lucide-react";
 
 export function AddIp() {
@@ -16,8 +15,16 @@ export function AddIp() {
         if (!formData.name || !formData.ipAddress || !formData.password) return;
 
         startTransition(async () => {
-            const res = await createServerAction(formData);
-            if (res?.success) {
+            const response = await fetch("/api/admin/servers", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            });
+            const res = await response.json().catch(() => ({ success: false }));
+
+            if (response.ok && res?.success) {
                 // Limpa o form
                 setFormData({ name: "", ipAddress: "", password: "" });
             } else {

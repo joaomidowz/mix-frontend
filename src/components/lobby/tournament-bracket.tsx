@@ -16,7 +16,7 @@ interface TournamentBracketProps {
 function getTeamDisplayName(team: Player[] | null, defaultName: string) {
     if (!team || team.length === 0) return defaultName;
     const vargas = team.find(p => p.name.toLowerCase().includes('vargas') || p.name.toLowerCase().includes('vargão'));
-    if (vargas) return "TEAM VARGÃO";
+    if (vargas) return "TEAM CREATOR";
     return `TEAM ${team[0].name.toUpperCase()}`;
 }
 

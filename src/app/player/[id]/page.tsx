@@ -1,25 +1,18 @@
-import { db } from "@/lib/db";
-import { steamPlayer } from "@/db/schema";
-import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
-// 1. Importe a nova função que traz os players para lógica de Win/Loss
-import { getPlayerHistoryWithResult } from "@/lib/data-fetchers"; 
-// 2. Importe o componente específico de usuário
-import { UserMatchHistory } from "@/components/match/user-match-history"; 
+import { getPlayerHistoryWithResult, getPlayerProfile } from "@/lib/data-fetchers";
+import { UserMatchHistory } from "@/components/match/user-match-history";
 import { HeaderNav } from "@/components/layout/header-nav";
-import { auth } from "@/auth/auth";
+import { getFrontendSession } from "@/lib/frontend-session";
 
 export const dynamic = 'force-dynamic';
 
 export default async function PlayerProfilePage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const session = await auth();
+    const session = await getFrontendSession();
 
-    // 1. Busca dados do Jogador
-    const player = await db.select().from(steamPlayer).where(eq(steamPlayer.id, id)).get();
+    const player = await getPlayerProfile(id);
     if (!player) notFound();
 
-    // 2. Busca Histórico Individual detalhado (com players internos)
     const history = await getPlayerHistoryWithResult(id);
 
     // Cálculo de Winrate
@@ -73,7 +66,11 @@ export default async function PlayerProfilePage({ params }: { params: Promise<{ 
     return (
         <main className="min-h-screen bg-black text-zinc-100 p-4 md:p-8">
             <div className="max-w-6xl mx-auto space-y-10">
-                <HeaderNav user={session?.user} />
+                <HeaderNav user={session.user ? {
+                    id: session.user.id,
+                    name: session.user.name,
+                    image: session.user.avatarUrl,
+                } : null} />
 
                 {/* HEADER DO PERFIL */}
                 <div className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/40 p-8 md:p-12">

@@ -4,6 +4,7 @@
 import useSWR from 'swr';
 import { MatchWithPlayers } from "@/app/types/index";
 import { MatchCard } from "@/components/player/matches/match-card";
+import { useEventStream } from "@/hooks/use-event-stream";
 
 const fetcher = (url: string) => fetch(url).then(res => res.json());
 
@@ -13,10 +14,17 @@ interface MatchesShowcaseProps {
 }
 
 export function MatchesShowcase({ matches: initialMatches, userMatchId }: MatchesShowcaseProps) {
-    const { data: matches } = useSWR('/api/match/public', fetcher, {
+    const { data: matches, mutate } = useSWR('/api/match/public', fetcher, {
         fallbackData: initialMatches,
-        refreshInterval: 5000,
-        revalidateOnFocus: true
+        revalidateOnFocus: false,
+        revalidateOnReconnect: true,
+        dedupingInterval: 10000,
+    });
+
+    useEventStream('/api/events/stream?channel=queue', {
+        onMessage: () => {
+            void mutate();
+        }
     });
 
     const liveMatches = matches?.filter((m: any) => m.status === 'LIVE' || m.status === 'VETO') || [];

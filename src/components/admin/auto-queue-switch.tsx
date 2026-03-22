@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState, useTransition } from "react";
-import { toggleAutoQueueAction } from "@/app/actions/admin-actions"; // Confirme se o caminho está certo
 
 export function AutoQueueSwitch({ initialState }: { initialState: boolean }) {
     const [isEnabled, setIsEnabled] = useState(initialState);
@@ -13,9 +12,14 @@ export function AutoQueueSwitch({ initialState }: { initialState: boolean }) {
 
     const handleToggle = () => {
         startTransition(async () => {
-            const res = await toggleAutoQueueAction();
-            if (res.success) {
-                setIsEnabled(res.mode === 'true');
+            const response = await fetch("/api/admin/settings/auto-queue/toggle", {
+                method: "POST"
+            });
+
+            const res = await response.json().catch(() => ({ success: false }));
+
+            if (response.ok && res.success) {
+                setIsEnabled(res.mode === "true");
             }
         });
     };

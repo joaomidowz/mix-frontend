@@ -1,57 +1,35 @@
-import { db } from "@/lib/db";
-import { Queue, steamMatches, steamMatchPlayers, steamPlayer } from "@/db/schema";
-import { and, count, eq, inArray, or } from "drizzle-orm";
+import { fetchBackendJsonOrDefault } from "@/lib/backend-api";
 
-const MONITORED_QUEUE_PLAYER_IDS = [
-  "76561198030569789", // Vargas
-  "76561198375549127", // Teste temporario
-] as const;
-
-export async function isMonitoredPlayerQueuing() {
-  const monitoredPlayer = await db
-    .select({ playerId: Queue.playerId })
-    .from(Queue)
-    .where(inArray(Queue.playerId, [...MONITORED_QUEUE_PLAYER_IDS]))
-    .limit(1)
-    .get();
-
-  return Boolean(monitoredPlayer);
+interface QueueEntry {
+  id: string;
+  name: string | null;
+  avatarUrl: string | null;
+  mmr: number | null;
+  joinedAt: string;
+  isSub: boolean;
 }
 
-export async function isMonitoredPlayerInActiveMatch() {
-  const monitoredPlayerInMatch = await db
-    .select({ playerId: steamMatchPlayers.playerId })
-    .from(steamMatchPlayers)
-    .innerJoin(steamMatches, eq(steamMatchPlayers.matchId, steamMatches.id))
-    .where(and(
-      inArray(steamMatchPlayers.playerId, [...MONITORED_QUEUE_PLAYER_IDS]),
-      inArray(steamMatches.status, ["ACCEPTING", "VETO", "LIVE"])
-    ))
-    .limit(1)
-    .get();
+interface QueueResponse {
+  data: QueueEntry[];
+  count: number;
+}
 
-  return Boolean(monitoredPlayerInMatch);
+interface PublicMatch {
+  id: string;
+  status: string | null;
 }
 
 export async function getSystemStats() {
-  const [queueCount] = await db.select({ count: count() }).from(Queue);
-  
-  // Conta partidas que estão em VETO ou LIVE
-  const [activeMatchesCount] = await db
-    .select({ count: count() })
-    .from(steamMatches)
-    .where(or(eq(steamMatches.status, 'LIVE'), eq(steamMatches.status, 'VETO')));
-
-  const [isVargasQueuing, isVargasInGame] = await Promise.all([
-    isMonitoredPlayerQueuing(),
-    isMonitoredPlayerInActiveMatch()
+  const [queue, matches] = await Promise.all([
+    fetchBackendJsonOrDefault<QueueResponse>("/queue", { data: [], count: 0 }),
+    fetchBackendJsonOrDefault<PublicMatch[]>("/matches/public", []),
   ]);
 
   return {
-    queueCount: queueCount.count,
-    activeMatches: activeMatchesCount.count,
-    isVargasQueuing,
-    isVargasInGame,
-    onlinePlayers: 42 // Placeholder ou count de sessões ativas se tiver
+    queueCount: queue.count,
+    activeMatches: matches.filter((match) => match.status === "LIVE" || match.status === "VETO").length,
+    isVargasQueuing: false,
+    isVargasInGame: false,
+    onlinePlayers: queue.count,
   };
 }

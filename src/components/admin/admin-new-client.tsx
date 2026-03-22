@@ -19,11 +19,11 @@ interface AdminNewClientProps {
     operatorName: string | null | undefined;
     history: MatchWithPlayers[];
     players: SteamLeaderboardPlayer[];
-    servers: IpServer[];
     initialData: {
         queue: LobbyPlayer[];
         matches: MatchWithPlayers[];
         autoQueueEnabled: boolean;
+        servers: IpServer[];
     };
 }
 
@@ -32,7 +32,6 @@ export function AdminNewClient({
     operatorName,
     history,
     players,
-    servers,
     initialData
 }: AdminNewClientProps) {
     const [activeTab, setActiveTab] = useState<'operations' | 'history' | 'subs'>('operations');
@@ -50,6 +49,7 @@ export function AdminNewClient({
     const matches = data?.matches ?? initialData.matches;
     const queue = data?.queue ?? initialData.queue;
     const autoQueueEnabled = data?.autoQueueEnabled ?? initialData.autoQueueEnabled;
+    const servers = data?.servers ?? initialData.servers;
     const activeMatch = matches.find((match: MatchWithPlayers) => ["ACCEPTING", "VETO", "LIVE"].includes(match.status)) ?? null;
 
     return (

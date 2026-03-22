@@ -32,7 +32,7 @@ export function projectFutureMatches(
     ].filter(Boolean) as Player[];
 
     teams.push({
-        name: "Panela do Vargão",
+        name: "Panela do Creator",
         captainName: "Vargas", // Ou nome do admin
         players: panelaPlayers,
         isPanela: true

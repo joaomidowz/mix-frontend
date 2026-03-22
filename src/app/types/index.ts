@@ -157,6 +157,8 @@ export interface MatchPlayer {
     name: string | null;
     avatarUrl: string | null;
     mmr: number | null;
+    mmrBefore?: number | null;
+    mmrAfter?: number | null;
     team: string | null;
     isCaptain: boolean | null;
     hasAccepted: boolean; // Corrigido para boolean obrigatório

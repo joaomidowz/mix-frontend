@@ -1,13 +1,13 @@
-import { auth } from "@/auth/auth";
 import { getAllPlayers, getQueueData } from "@/lib/data-fetchers";
 import { LeaderboardStats } from "@/components/player/leaderboard-stats";
 import { HeaderNav } from "@/components/layout/header-nav";
 import { Trophy, History } from "lucide-react";
+import { getFrontendSession } from "@/lib/frontend-session";
 
 export const dynamic = 'force-dynamic';
 
 export default async function MatchesPage() {
-    const session = await auth();
+    const session = await getFrontendSession();
 
     const [playersData, queueData] = await Promise.all([
         getAllPlayers(),
@@ -30,7 +30,11 @@ export default async function MatchesPage() {
         <main className="min-h-screen bg-zinc-950 text-zinc-100 p-4 md:p-8 bg-[url('/grid.svg')] bg-fixed bg-center">
             <div className="max-w-5xl mx-auto space-y-12">
 
-                <HeaderNav user={session?.user} />
+                <HeaderNav user={session.user ? {
+                    id: session.user.id,
+                    name: session.user.name,
+                    image: session.user.avatarUrl,
+                } : null} />
 
                 {/* Título Principal */}
                 <div>

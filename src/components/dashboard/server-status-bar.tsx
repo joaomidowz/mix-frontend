@@ -10,14 +10,14 @@ export function ServerStatusBar({
   isVargasInGame: boolean;
 }) {
   const isVargasActive = isVargasQueuing || isVargasInGame;
-  const statusLabel = isVargasInGame ? "Vargão em game" : "Vargão na fila";
+  const statusLabel = isVargasInGame ? "Mix Creator em game" : "Mix Creator na fila";
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
       <StatItem label="Jogadores na Fila" value={queueCount} icon="👥" color="text-white" />
       <StatItem label="Partidas ao Vivo" value={activeMatches} icon="🔥" color="text-red-500" animate />
       
-      {/* Indicador Especial do Vargas */}
+      {/* Indicador Especial da marca */}
       <div className={`col-span-2 md:col-span-2 flex items-center justify-center gap-3 p-3 rounded-xl border ${isVargasActive ? 'bg-yellow-500/10 border-yellow-500 animate-pulse' : 'bg-zinc-900/50 border-zinc-800'}`}>
          {isVargasActive ? (
              <>
@@ -28,7 +28,7 @@ export function ServerStatusBar({
                 </div>
              </>
          ) : (
-             <span className="text-zinc-600 text-xs font-mono uppercase tracking-widest">Vargão offline</span>
+             <span className="text-zinc-600 text-xs font-mono uppercase tracking-widest">Mix Creator offline</span>
          )}
       </div>
     </div>

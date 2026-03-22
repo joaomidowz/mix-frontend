@@ -157,7 +157,7 @@ export async function createMatchFromQueue(mode: 'RANDOM' | 'PANELA', panelaIds:
 
             const panelaTeamIds: string[] = [adminId, ...panelaIds];
             
-            // Busca dados da Panela do Vargão
+            // Busca dados da Panela do Creator
             const teamAData = await db.select().from(steamPlayer).where(inArray(steamPlayer.id, panelaTeamIds));
 
             // Busca oponentes na fila (excluindo quem já está na panela)
@@ -189,7 +189,7 @@ export async function createMatchFromQueue(mode: 'RANDOM' | 'PANELA', panelaIds:
                     // ATIVAÇÃO INTELIGENTE: Só fica ACCEPTING se for a primeira do lote E o servidor estiver vago
                     status: (i === 0 && isServerIdle) ? 'ACCEPTING' : 'SCHEDULED',
                     sequenceNumber: currentSeq++, 
-                    team1Name: "Panela do Vargão",
+                    team1Name: "Panela do Creator",
                     team2Name: `Time do ${teamBChunk.find(p => p.id === capB)?.name?.split(' ')[0]}`,
                     serverIp: firstVeto,
                     createdAt: new Date()

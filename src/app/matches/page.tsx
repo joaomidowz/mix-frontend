@@ -1,26 +1,27 @@
-import { auth } from "@/auth/auth";
-import { getGlobalHistory, getAllPlayers } from "@/lib/data-fetchers";
+import { getGlobalHistory } from "@/lib/data-fetchers";
 import { GeneralMatchHistory } from "@/components/match/general-match-history";
 import { HeaderNav } from "@/components/layout/header-nav";
 import { Sword, History } from "lucide-react";
+import { getFrontendSession } from "@/lib/frontend-session";
 
 export const revalidate = 300; // Revalida a cada 5 Minutos
 
 export default async function MatchesPage() {
-    const session = await auth();
+    const session = await getFrontendSession();
 
     // Busca dados (aumentei um pouco o histórico para a página principal)
-    const [history, players] = await Promise.all([
-        getGlobalHistory(30),
-        getAllPlayers()
-    ]);
+    const history = await getGlobalHistory(30);
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100 p-4 md:p-8 bg-[url('/grid.svg')] bg-fixed bg-center">
             {/* Container centralizado com largura máxima para não ficar "esticado" em telas grandes */}
             <div className="max-w-5xl mx-auto space-y-12">
 
-                <HeaderNav user={session?.user} />
+                <HeaderNav user={session.user ? {
+                    id: session.user.id,
+                    name: session.user.name,
+                    image: session.user.avatarUrl,
+                } : null} />
 
                 {/* Título Principal */}
                 <div>

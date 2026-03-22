@@ -1,10 +1,5 @@
 'use client'
 
-import useSWR from 'swr';
-import { useEventStream } from "@/hooks/use-event-stream";
-
-const fetcher = (url: string) => fetch(url).then(res => res.json());
-
 interface QueueData {
     id: string;
     name: string | null;
@@ -23,16 +18,7 @@ interface QueueListProps {
 }
 
 export function QueueList({ queueData: initialData, currentUserId }: QueueListProps) {
-    const { data: queueData, mutate } = useSWR('/api/queue', fetcher, {
-        fallbackData: initialData,
-        revalidateOnFocus: true
-    });
-
-    useEventStream('/api/events/stream?channel=queue', {
-        onMessage: () => {
-            void mutate();
-        }
-    });
+    const queueData = initialData;
 
     return (
         <div className="w-full flex flex-col gap-6">

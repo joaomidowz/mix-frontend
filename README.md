@@ -1,4 +1,4 @@
-# 🔫 Vargas Mix System V2.0
+nr# Mix Creator
 
 > Sistema profissional de gerenciamento de partidas de CS2 (In-house/Mix), com ranking automático, balanceamento de times e estatísticas em tempo real.
 
@@ -6,7 +6,7 @@
 
 ## 📋 Sobre o Projeto
 
-O **Vargas Mix System** foi desenvolvido para automatizar e profissionalizar a organização de partidas privadas de Counter-Strike 2. O sistema substitui planilhas manuais e sorteios de papel por um algoritmo inteligente que gerencia filas, sorteia times equilibrados e mantém um histórico estatístico de todos os jogadores.
+O **Mix Creator** foi desenvolvido para automatizar e profissionalizar a organização de partidas privadas de Counter-Strike 2. O sistema substitui planilhas manuais e sorteios de papel por um algoritmo inteligente que gerencia filas, sorteia times equilibrados e mantém um histórico estatístico de todos os jogadores.
 
 ## ✨ Funcionalidades Principais
 
@@ -15,7 +15,7 @@ O **Vargas Mix System** foi desenvolvido para automatizar e profissionalizar a o
     1.  São **Subs** (Apoiadores ⭐).
     2.  Jogaram há mais tempo ou acabaram de chegar (Rotação Justa).
 * **Modo "Aleatório":** Sorteia todos os times balanceando a ordem de chegada.
-* **Modo "Desafio Vargão":** Permite fixar uma "Panela" contra desafiantes rotativos.
+* **Modo "Desafio Creator":** Permite fixar uma "Panela" contra desafiantes rotativos.
 * **Sistema de Subs (⭐):** Jogadores marcados como "Sub" têm prioridade visual e de fila na montagem dos times.
 
 ### 📊 Estatísticas & Ranking (Hall da Fama)
@@ -26,7 +26,7 @@ O **Vargas Mix System** foi desenvolvido para automatizar e profissionalizar a o
 
 ### 🛡️ Segurança & Admin
 * **Auth Gate (Portaria):** O site é protegido por uma senha global (`NEXT_PUBLIC_SITE_PASSWORD`), impedindo acesso de curiosos externos.
-* **Proteção do Vargão:** O admin principal (Vargas) possui proteção no banco de dados e não pode ser excluído acidentalmente.
+* **Proteção do Creator:** O admin principal possui proteção no banco de dados e não pode ser excluído acidentalmente.
 * **Painel Admin (Zona de Perigo):** Área restrita protegida por senha secundária para **Resetar a Season** (Zerar ranking e histórico).
 
 ### 🎨 UI/UX
@@ -54,8 +54,8 @@ Siga estes passos para rodar o projeto na sua máquina:
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/joaomidowz/vargas-mix.git](https://github.com/joaomidowz/vargas-mix.git)
-    cd vargas-mix
+    git clone [https://github.com/joaomidowz/mix-creator-frontend.git](https://github.com/joaomidowz/mix-creator-frontend.git)
+    cd mix-creator-frontend
     ```
 
 2.  **Instale as dependências:**
@@ -103,8 +103,8 @@ O projeto utiliza 3 tabelas principais:
 
 ## 🤝 Contribuição
 
-Este é um projeto privado para a comunidade Vargas Mix. Pull Requests são bem-vindos apenas de membros autorizados.
+Este é um projeto privado da comunidade Mix Creator. Pull Requests são bem-vindos apenas de membros autorizados.
 
 ## 📝 Licença
 
-Desenvolvido para uso exclusivo para mix do Vargas no CS2.
+Desenvolvido para uso exclusivo do Mix Creator no CS2.

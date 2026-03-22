@@ -24,12 +24,12 @@ export default async function PublicPage() {
         <div className="flex justify-between items-end border-b border-zinc-800 pb-6">
           <div>
             <h1 className="text-5xl md:text-6xl font-black text-yellow-500 tracking-tighter italic transform -skew-x-12">
-              VARGAS <span className="text-white">MIX</span>
+              MIX <span className="text-white">CREATOR</span>
             </h1>
             <p className="text-zinc-500 font-mono text-sm uppercase tracking-widest mt-2">Central de Jogos - Ao Vivo</p>
           </div>
           <Link href="/admin" className="group flex items-center gap-2 text-xs font-bold bg-zinc-900 text-zinc-500 px-4 py-2 rounded-full border border-zinc-800 hover:border-yellow-500 hover:text-yellow-500 transition">
-            <span>Área do Vargão</span>
+            <span>Área Mix Creator</span>
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </Link>
         </div>
@@ -58,7 +58,7 @@ export default async function PublicPage() {
 
         <div className="pt-12 pb-4 border-t border-zinc-900 flex flex-col items-center gap-4">
           <p className="text-zinc-600 text-xs text-center">
-            Vargas Mix System © 2026 - by Midowz
+            Mix Creator © 2026 - by Midowz
           </p>
         </div>
       </div>

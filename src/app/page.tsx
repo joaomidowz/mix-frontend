@@ -1,19 +1,20 @@
-import { auth } from "@/auth/auth";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getSystemStats } from "@/lib/dashboard-service";
 import { ServerStatusBar } from "@/components/dashboard/server-status-bar";
+import { getFrontendSession } from "@/lib/frontend-session";
+import { redirect } from "next/navigation";
 
 export const revalidate = 120; // Revalidar a cada 2 minutos
 
 export default async function LandingPage() {
-  const session = await auth();
-  
-  if (session?.user) {
+  const [stats, session] = await Promise.all([
+    getSystemStats(),
+    getFrontendSession(),
+  ]);
+
+  if (session.authenticated) {
     redirect("/home");
   }
-
-  const stats = await getSystemStats();
 
   return (
     <main className="min-h-screen bg-black flex flex-col items-center justify-center p-4 relative overflow-hidden">
@@ -27,7 +28,7 @@ export default async function LandingPage() {
         {/* Title Section */}
         <div className="text-center space-y-4">
             <h1 className="text-6xl md:text-8xl font-black text-white italic tracking-tighter transform -skew-x-6">
-                VARGAS <span className="text-yellow-500">MIX</span>
+                MIX <span className="text-yellow-500">CREATOR</span>
             </h1>
             <p className="text-zinc-500 font-mono text-sm uppercase tracking-widest">
                 Sistema de Matchmaking Privado V3.0
